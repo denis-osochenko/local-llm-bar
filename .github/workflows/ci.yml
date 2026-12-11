@@ -16,6 +16,10 @@ jobs:
   test:
     name: test
     runs-on: ubuntu-latest
+    env:
+      # go-nvml binds NVML calls deprecated in CUDA 13 headers; we don't use them.
+      # Setting CGO_CFLAGS replaces Go's default "-O2 -g", so keep those.
+      CGO_CFLAGS: -O2 -g -Wno-deprecated-declarations
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5

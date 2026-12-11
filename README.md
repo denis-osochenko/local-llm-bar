@@ -28,6 +28,7 @@ Run from a clone of this repo (the `deploy/` files are copied from it).
 
 ```bash
 sudo apt install golang-go build-essential
+go env -w CGO_CFLAGS="-O2 -g -Wno-deprecated-declarations"  # optional: hides go-nvml's deprecation warnings
 go install github.com/denis-osochenko/local-llm-bar@latest
 sudo install -m 755 ~/go/bin/local-llm-bar /usr/local/bin/
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin local-llm-bar
