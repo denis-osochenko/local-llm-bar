@@ -1,0 +1,30 @@
+[Unit]
+Description=local-llm-bar: GPU and llama-server monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=local-llm-bar
+# Change to the group that can read the llama-server API key file.
+SupplementaryGroups=llm
+EnvironmentFile=/etc/local-llm-bar/env
+ExecStart=/usr/local/bin/local-llm-bar $ARGS
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+DevicePolicy=closed
+DeviceAllow=/dev/nvidiactl rw
+DeviceAllow=/dev/nvidia0 rw
+DeviceAllow=/dev/nvidia-uvm rw
+
+[Install]
+WantedBy=multi-user.target

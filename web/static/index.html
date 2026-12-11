@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- uPlot v1.6.32 (MIT) vendored in vendor/; no CDN, works offline. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<!-- Inline so the popover never flashes white before style.css loads; keep in sync with --bg there. -->
+<style>html{background:#ffffff}@media (prefers-color-scheme:dark){html{background:#262628}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-llm-bar</title>
+<link rel="stylesheet" href="vendor/uPlot.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pop">
+  <div class="top">
+    <span class="host" id="host">&mdash;</span>
+    <div class="range" id="range">
+      <button data-s="300">5m</button><button data-s="900" class="on">15m</button><button data-s="3600">1h</button>
+    </div>
+  </div>
+  <div class="stack" id="stack"></div>
+</div>
+<script src="vendor/uPlot.iife.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

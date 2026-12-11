@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #1c1c1e; --muted: #6e6e73; --head: #000; --btn: #e5e5ea; --btn-fg: #48484a;
+  --grid: #e5e5ea; --axis: #6e6e73;
+  --gen: #1fa84a; --pp: #0a84c8; --temp: #e58a00; --power: #c9a400; --fan1: #a03fd6; --fan2: #e0409a;
+  --warn: #ff9f0a; --hot: #ff453a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262628; --fg: #e5e5ea; --muted: #8e8e93; --head: #fff; --btn: #3a3a3c; --btn-fg: #aeaeb2;
+    --grid: #3a3a3c; --axis: #8e8e93;
+    --gen: #30d158; --pp: #64d2ff; --temp: #ff9f0a; --power: #ffd60a; --fan1: #bf5af2; --fan2: #ff6ac1;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+body { color: var(--fg); font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.pop { height: 100vh; max-width: 520px; padding: 12px 14px; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex: none; }
+.host { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.range { display: flex; gap: 4px; flex: none; margin-left: 8px; }
+.range button { font: inherit; font-size: 11px; padding: 1px 8px; border: 0; border-radius: 6px; background: var(--btn); color: var(--btn-fg); cursor: pointer; }
+.range button.on { background: #0a84ff; color: #fff; }
+.stack { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.ch { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ch.last { flex-grow: 1.15; }
+.hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; flex: none; }
+.hd > span { font-size: 11px; color: var(--btn-fg); font-weight: 600; }
+.hd b { font-size: 13px; color: var(--head); font-weight: 600; }
+.hd b em { font-style: normal; font-weight: 500; font-size: 11px; }
+.hd b.warn { color: var(--warn); }
+.hd b.hot { color: var(--hot); }
+.legend { display: inline-flex; gap: 8px; font-size: 10px; color: var(--btn-fg); margin-left: 6px; font-weight: 400; }
+.legend i { display: inline-block; width: 8px; height: 2px; vertical-align: middle; margin-right: 3px; }
+.plot { flex: 1; min-height: 0; overflow: hidden; }
+.uplot { font-family: inherit; }
