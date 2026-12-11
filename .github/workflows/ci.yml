@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test -race ./...
+      - name: web tests
+        run: node --test web/test/
+      - name: deploy tests
+        # systemd-analyze verify needs ExecStart's binary to exist.
+        run: |
+          go build -o "$RUNNER_TEMP/local-llm-bar" .
+          sudo install -m 755 "$RUNNER_TEMP/local-llm-bar" /usr/local/bin/local-llm-bar
+          bash deploy/test.sh
+
+  swiftbar:
+    name: swiftbar
+    # The plugin runs on macOS (bash 3.2), so test it there.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swiftbar tests
+        run: bash swiftbar/test.sh
