@@ -29,7 +29,7 @@ jobs:
       - name: go test
         run: go test -race ./...
       - name: web tests
-        run: node --test web/test/
+        run: node --test "web/test/*.test.mjs"
       - name: deploy tests
         # systemd-analyze verify needs ExecStart's binary to exist.
         run: |
